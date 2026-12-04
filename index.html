@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>까사생갈비 | 와인과 함께 즐기는 프리미엄 갈비 다이닝</title>
+  <!-- Google Fonts: 명조(Noto Serif KR) + 고딕(Noto Sans KR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #F8F5F0;
+      --bg-card: #FFFFFF;
+      --bg-subtle: #F0EBE2;
+      --text-charcoal: #26211E;
+      --text-muted: #5C534E;
+      --accent-burgundy: #6E2630;
+      --accent-burgundy-hover: #561C24;
+      --border-light: #E2DAD0;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --container-max: 1160px;
+      --font-serif: 'Noto Serif KR', Georgia, serif;
+      --font-sans: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      font-family: var(--font-sans);
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* 공통 컨테이너 */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 배지 / 확인 필요 태그 */
+    .tag-verify {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      background-color: rgba(110, 38, 48, 0.08);
+      border: 1px solid rgba(110, 38, 48, 0.25);
+      padding: 2px 8px;
+      border-radius: 4px;
+      vertical-align: middle;
+    }
+
+    .tag-demo {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #F8F5F0;
+      background-color: var(--accent-burgundy);
+      padding: 2px 8px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* 헤더 & 내비게이션 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(248, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+    }
+
+    .brand-logo {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-charcoal);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo span {
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: var(--accent-burgundy);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-charcoal);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-burgundy);
+    }
+
+    .nav-cta {
+      background-color: var(--accent-burgundy);
+      color: #FFFFFF !important;
+      padding: 10px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600 !important;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--accent-burgundy-hover);
+      transform: translateY(-1px);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 1.1rem;
+      color: var(--text-charcoal);
+      cursor: pointer;
+    }
+
+    /* 섹션 공통 여백 */
+    section {
+      padding: 104px 0;
+    }
+
+    .section-header {
+      margin-bottom: 52px;
+    }
+
+    .section-header.center {
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-burgundy);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.35;
+      letter-spacing: -0.025em;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 660px;
+    }
+
+    .section-header.center .section-desc {
+      margin: 0 auto;
+    }
+
+    /* 1. 첫 화면 Fade In 애니메이션 */
+    @keyframes heroFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroFadeIn {
+      0% {
+        opacity: 0;
+      }
+      100% {
+        opacity: 1;
+      }
+    }
+
+    /* 2. Scroll Reveal (IntersectionObserver 기반) */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      transition-delay: var(--reveal-delay, 0ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 3. 짧은 CTA 강조 (광택 스윕 + 짧은 포커스 링) */
+    @keyframes ctaSheen {
+      0%, 78% {
+        transform: translateX(-140%) skewX(-20deg);
+      }
+      100% {
+        transform: translateX(260%) skewX(-20deg);
+      }
+    }
+
+    @keyframes ctaPulseRing {
+      0%, 70%, 100% {
+        box-shadow: 0 4px 14px rgba(110, 38, 48, 0.22);
+      }
+      84% {
+        box-shadow: 0 6px 22px rgba(110, 38, 48, 0.42), 0 0 0 5px rgba(110, 38, 48, 0.12);
+      }
+    }
+
+    /* 메인 히어로 섹션 */
+    .hero {
+      padding: 72px 0 104px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-burgundy);
+      background-color: var(--bg-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+      animation: heroFadeIn 0.6s ease-out both;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.55rem;
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      animation: heroFadeUp 0.8s ease-out both;
+    }
+
+    .hero-title .highlight {
+      color: var(--accent-burgundy);
+    }
+
+    .hero-subtitle {
+      font-size: 1.06rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      line-height: 1.7;
+      animation: heroFadeUp 0.8s ease-out 0.14s both;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      animation: heroFadeUp 0.8s ease-out 0.26s both;
+    }
+
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-burgundy);
+      color: #FFFFFF;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 15px 28px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(110, 38, 48, 0.22);
+      transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .btn-primary.cta-emphasis {
+      animation: ctaPulseRing 4.5s ease-in-out infinite;
+    }
+
+    .btn-primary.cta-emphasis::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.24) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      pointer-events: none;
+      animation: ctaSheen 4.5s ease-in-out infinite;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-burgundy-hover);
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 10px 24px rgba(110, 38, 48, 0.34);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0) scale(0.99);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: transparent;
+      color: var(--text-charcoal);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 15px 26px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--text-charcoal);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-subtle);
+      transform: translateY(-2px);
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 20px 44px rgba(38, 33, 30, 0.12);
+      background-color: var(--bg-subtle);
+      aspect-ratio: 16 / 10;
+      animation: heroFadeIn 0.9s ease-out 0.15s both;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    .img-fallback {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background-color: var(--bg-subtle);
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .img-fallback strong {
+      color: var(--text-charcoal);
+      margin-bottom: 6px;
+      font-family: var(--font-serif);
+    }
+
+    /* 2. 차별점 섹션 */
+    .why-section {
+      background-color: var(--bg-ivory);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .why-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 36px 28px;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease,
+                  opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .why-card:hover {
+      border-color: var(--accent-burgundy);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(38, 33, 30, 0.07);
+    }
+
+    .why-num {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-burgundy);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .why-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .why-card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    .why-meta {
+      padding-top: 14px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 3. 상품 섹션 & 상품 Hover 강화 */
+    .menu-section {
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .menu-showcase {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: stretch;
+      margin-bottom: 36px;
+    }
+
+    .menu-visual-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.28s ease, box-shadow 0.28s ease, transform 0.28s ease,
+                  opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-visual-card:hover {
+      border-color: var(--accent-burgundy);
+      box-shadow: 0 16px 34px rgba(38, 33, 30, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .menu-visual-img {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .menu-visual-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-visual-card:hover .menu-visual-img img {
+      transform: scale(1.04);
+    }
+
+    .menu-visual-caption {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-visual-caption h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      transition: color 0.25s ease;
+    }
+
+    .menu-visual-card:hover .menu-visual-caption h3 {
+      color: var(--accent-burgundy);
+    }
+
+    .menu-visual-caption p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .menu-list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .menu-item-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.26s ease,
+                  border-color 0.26s ease,
+                  background-color 0.26s ease,
+                  opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .menu-item-card:hover {
+      transform: translateY(-4px) translateX(3px);
+      border-color: rgba(110, 38, 48, 0.35);
+      border-left-color: var(--accent-burgundy);
+      background-color: #FFFDFB;
+      box-shadow: 0 14px 30px rgba(38, 33, 30, 0.08);
+    }
+
+    .menu-item-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .menu-item-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      transition: color 0.22s ease;
+    }
+
+    .menu-item-card:hover .menu-item-title {
+      color: var(--accent-burgundy);
+    }
+
+    .menu-item-rows {
+      display: grid;
+      gap: 8px;
+      font-size: 0.95rem;
+    }
+
+    .menu-item-rows div strong {
+      display: inline-block;
+      min-width: 112px;
+      color: var(--text-charcoal);
+      font-weight: 600;
+    }
+
+    .menu-item-rows div span {
+      color: var(--text-muted);
+    }
+
+    .menu-notice {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 16px 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* 4. FAQ 섹션 */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .faq-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 26px;
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      background-color: rgba(240, 235, 226, 0.45);
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      color: var(--accent-burgundy);
+      transition: transform 0.25s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.28s ease;
+      background-color: #FCFBF9;
+    }
+
+    .faq-answer-inner {
+      padding: 0 26px 22px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      padding-top: 16px;
+    }
+
+    /* 5. 문의 & CTA 섹션 */
+    .cta-section {
+      background-color: var(--text-charcoal);
+      color: var(--bg-ivory);
+    }
+
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 52px;
+      align-items: start;
+    }
+
+    .cta-info .section-eyebrow {
+      color: #D9A5AD;
+    }
+
+    .cta-info .section-title {
+      color: #FFFFFF;
+    }
+
+    .cta-info .section-desc {
+      color: #D4CCC6;
+      margin-bottom: 32px;
+    }
+
+    .contact-box {
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: grid;
+      gap: 14px;
+      font-size: 0.95rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-row strong {
+      min-width: 92px;
+      color: #FFFFFF;
+    }
+
+    .contact-row span {
+      color: #D4CCC6;
+    }
+
+    .demo-caption {
+      margin-top: 14px;
+      font-size: 0.84rem;
+      color: #B5ABA4;
+    }
+
+    /* 문의 폼 카드 */
+    .inquiry-card {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      border-radius: var(--radius-md);
+      padding: 36px 32px;
+    }
+
+    .inquiry-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .inquiry-card > p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-charcoal);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      background-color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      color: var(--text-charcoal);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-burgundy);
+    }
+
+    .form-submit-group {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-submit-group .btn-primary {
+      width: 100%;
+    }
+
+    .form-demo-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* 푸터 */
+    footer {
+      background-color: #1C1816;
+      color: #9E948E;
+      padding: 36px 0;
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* 데모 결과 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(28, 24, 22, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--bg-ivory);
+      color: var(--text-charcoal);
+      max-width: 460px;
+      width: 100%;
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-box h4 {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-summary {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      margin: 16px 0 22px;
+      line-height: 1.6;
+    }
+
+    /* 접근성: 동작 줄이기(prefers-reduced-motion) 지원 */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-badge,
+      .hero-title,
+      .hero-subtitle,
+      .hero-actions,
+      .hero-media,
+      .btn-primary.cta-emphasis,
+      .btn-primary.cta-emphasis::after {
+        animation: none !important;
+      }
+
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .why-card,
+      .menu-visual-card,
+      .menu-visual-img img,
+      .menu-item-card,
+      .btn-primary,
+      .btn-secondary,
+      .hero-media img {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* 반응형 브레이크포인트 */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .menu-showcase,
+      .cta-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 2.1rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      section {
+        padding: 72px 0;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-ivory);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 20px 24px 28px;
+        gap: 18px;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .mobile-menu-btn {
+        display: inline-block;
+      }
+
+      .hero {
+        padding: 48px 0 72px;
+      }
+
+      .hero-title {
+        font-size: 1.82rem;
+      }
+
+      .section-title {
+        font-size: 1.65rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .inquiry-card {
+        padding: 26px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 내비게이션 -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand-logo">
+        까사생갈비
+        <span>CASA SAENGGALBI</span>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="메뉴 열기">☰</button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#why">차별점</a></li>
+        <li><a href="#menu">대표 메뉴</a></li>
+        <li><a href="#faq">자주 묻는 질문</a></li>
+        <li><a href="#inquiry" class="nav-cta">모임 예약 문의</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. 메인 히어로 영역 -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">30~40대 회식 · 청첩장 모임 다이닝</div>
+          <h1 class="hero-title">
+            청첩장 모임부터 회식까지,<br />
+            <span class="highlight">와인과 함께 즐기는</span> 갈비 다이닝 — 까사생갈비
+          </h1>
+          <p class="hero-subtitle">
+            소중한 분들에게 기쁜 소식을 전하는 청첩장 모임부터 품격 있는 회식 자리까지,
+            생갈비·돼지갈비와 와인이 어우러진 식사 경험을 제안합니다.
+          </p>
+          <div class="hero-actions">
+            <a href="#inquiry" class="btn-primary cta-emphasis">청첩장 모임·회식 예약 문의하기</a>
+            <a href="#menu" class="btn-secondary">대표 메뉴 구성 보기</a>
+          </div>
+        </div>
+
+        <!-- 선택형 Parallax 대상 이미지 (data-parallax="true" 제거 시 비활성화 가능) -->
+        <div class="hero-media">
+          <img
+            src="./wine table.png"
+            alt="자연광이 들어오는 까사생갈비 다이닝 테이블과 와인잔 분위기 연출 사진"
+            data-parallax="true"
+            data-parallax-speed="0.08"
+            onerror="this.parentElement.innerHTML='<div class=\'img-fallback\'><strong>이미지 연결 대기: ./wine table.png</strong><span>index.html과 같은 폴더에 wine table.png 파일을 배치해 주세요.</span></div>';"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 차별점 영역 -->
+    <section id="why" class="why-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">WHY CASA SAENGGALBI</span>
+          <h2 class="section-title">30~40대의 소중한 모임이 완성되는 이유</h2>
+          <p class="section-desc">
+            기존 고깃집과는 다른 차분한 식사 경험을 원하는 30~40대 고객을 위해
+            갈비 요리와 와인을 함께 즐길 수 있는 자리를 준비합니다.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <article class="why-card reveal" style="--reveal-delay: 0ms;">
+            <span class="why-num">01</span>
+            <h3>와인과 함께 즐기는 식사</h3>
+            <p>
+              생갈비와 돼지갈비에 와인을 곁들여 즐길 수 있는 식사 구성을 제공하여
+              모임의 격식과 분위기를 한층 높여드립니다.
+            </p>
+            <div class="why-meta">
+              와인 리스트 및 콜키지 운영 기준: <span class="tag-verify">확인 필요</span>
+            </div>
+          </article>
+
+          <article class="why-card reveal" style="--reveal-delay: 110ms;">
+            <span class="why-num">02</span>
+            <h3>청첩장 모임·회식에 어울리는 자리</h3>
+            <p>
+              중요한 소식을 전하는 청첩장 모임과 팀·지인 회식 성격에 맞춰
+              격식과 편안함이 균형을 이루는 식사 자리를 제안합니다.
+            </p>
+            <div class="why-meta">
+              프라이빗 룸 유무 및 좌석 형태: <span class="tag-verify">확인 필요</span>
+            </div>
+          </article>
+
+          <article class="why-card reveal" style="--reveal-delay: 220ms;">
+            <span class="why-num">03</span>
+            <h3>30~40대 모임을 위한 사전 안내</h3>
+            <p>
+              모임 일정과 인원, 목적에 맞춰 원활하게 방문하실 수 있도록
+              사전 예약 문의 및 좌석 안내를 지원합니다.
+            </p>
+            <div class="why-meta">
+              세부 예약 운영 및 단체 기준: <span class="tag-verify">확인 필요</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 대표 상품 영역 -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow">SIGNATURE MENU</span>
+          <h2 class="section-title">대표 메뉴 3종 안내</h2>
+          <p class="section-desc">
+            모임 테이블에서 와인과 조화롭게 곁들이기 좋은 까사생갈비의 주요 메뉴 구성입니다.
+          </p>
+        </div>
+
+        <div class="menu-showcase">
+          <!-- 좌측 음식 연출 사진 -->
+          <div class="menu-visual-card reveal" style="--reveal-delay: 0ms;">
+            <div class="menu-visual-img">
+              <img
+                src="./wine&meat.png"
+                alt="불판 위에서 익어가는 생갈비와 레드와인 병, 와인잔 연출 사진"
+                onerror="this.parentElement.innerHTML='<div class=\'img-fallback\'><strong>이미지 연결 대기: ./wine&meat.png</strong><span>index.html과 같은 폴더에 wine&meat.png 파일을 배치해 주세요.</span></div>';"
+              />
+            </div>
+            <div class="menu-visual-caption">
+              <div>
+                <h3>갈비와 와인의 페어링 테이블</h3>
+                <p>
+                  담백한 생갈비와 부드러운 돼지갈비에 레드 와인을 곁들여
+                  모임의 대화가 깊어지는 식사 시간을 경험해 보세요.
+                </p>
+              </div>
+              <div style="margin-top: 18px;">
+                <span class="tag-verify">모임용 세트·와인 페어링 옵션 확인 필요</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 우측 대표 상품 3개 리스트 -->
+          <div class="menu-list-stack">
+            <!-- 상품 1 -->
+            <article class="menu-item-card reveal" style="--reveal-delay: 80ms;">
+              <div class="menu-item-top">
+                <h3 class="menu-item-title">01. 생갈비</h3>
+                <span class="tag-verify">가격 확인 필요</span>
+              </div>
+              <div class="menu-item-rows">
+                <div>
+                  <strong>특징</strong>
+                  <span>양념 없이 고기 본연의 풍미와 식감을 살린 대표 갈비 메뉴 <span class="tag-verify">세부 특징 확인 필요</span></span>
+                </div>
+                <div>
+                  <strong>고객에게 좋은 점</strong>
+                  <span>깔끔하고 담백한 육향을 즐길 수 있어 와인과 함께 페어링하며 격식 있는 모임 식사를 하기에 좋습니다.</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 상품 2 -->
+            <article class="menu-item-card reveal" style="--reveal-delay: 160ms;">
+              <div class="menu-item-top">
+                <h3 class="menu-item-title">02. 돼지갈비</h3>
+                <span class="tag-verify">가격 확인 필요</span>
+              </div>
+              <div class="menu-item-rows">
+                <div>
+                  <strong>특징</strong>
+                  <span>은은한 양념과 부드러운 식감으로 호불호 없이 즐기기 좋은 갈비 메뉴 <span class="tag-verify">세부 특징 확인 필요</span></span>
+                </div>
+                <div>
+                  <strong>고객에게 좋은 점</strong>
+                  <span>남녀노소 편하게 먹기 좋아 청첩장 모임이나 회식 자리에서 여러 명이 함께 나누어 즐기기에 알맞습니다.</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 상품 3 -->
+            <article class="menu-item-card reveal" style="--reveal-delay: 240ms;">
+              <div class="menu-item-top">
+                <h3 class="menu-item-title">03. <span class="tag-verify">세 번째 메뉴명 확인 필요</span></h3>
+                <span class="tag-verify">가격 확인 필요</span>
+              </div>
+              <div class="menu-item-rows">
+                <div>
+                  <strong>특징</strong>
+                  <span><span class="tag-verify">메뉴 특징 및 제공 구성 확인 필요</span></span>
+                </div>
+                <div>
+                  <strong>고객에게 좋은 점</strong>
+                  <span><span class="tag-verify">메뉴 확정 후 고객 혜택 반영 예정</span></span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="menu-notice reveal">
+          <span>※ 본 기획안에는 확인되지 않은 임의 가격·할인·수치를 표기하지 않았습니다.</span>
+          <span>실제 메뉴 단가 및 중량: <span class="tag-verify">매장 확인 필요</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FAQ 영역 -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header center reveal">
+          <span class="section-eyebrow">FAQ</span>
+          <h2 class="section-title">자주 묻는 질문</h2>
+          <p class="section-desc">
+            청첩장 모임 및 회식 예약 전 확인이 필요한 주요 안내 항목입니다.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item active reveal" style="--reveal-delay: 0ms;">
+            <button class="faq-question" type="button" aria-expanded="true">
+              <span>Q. 청첩장 모임이나 회식 단체 예약은 어떻게 진행하나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer" style="max-height: 220px;">
+              <div class="faq-answer-inner">
+                하단 예약 문의 폼 또는 공식 예약 채널(<span class="tag-verify">예약 채널 확인 필요</span>)을 통해
+                희망 일시와 모임 성격(청첩장 모임·회식)을 남겨주시면 확인 후 안내해 드립니다.
+                (단체 예약 기준 및 가능 인원: <span class="tag-verify">확인 필요</span>)
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--reveal-delay: 80ms;">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Q. 매장 내 와인 주문이나 외부 와인 반입(콜키지)이 가능한가요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                생갈비·돼지갈비와 함께 즐기실 수 있도록 와인 페어링을 지원합니다.
+                매장 구비 와인 리스트는 <span class="tag-verify">확인 필요</span>이며,
+                외부 와인 반입(콜키지) 가능 여부 및 이용 기준은 <span class="tag-verify">확인 필요</span>입니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--reveal-delay: 160ms;">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Q. 프라이빗 룸이나 모임 전용 좌석이 있나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                청첩장 모임이나 팀 회식 시 대화에 집중하실 수 있는 좌석 배치를 안내해 드립니다.
+                별도 룸 운영 여부 및 최소·최대 수용 인원 기준은 <span class="tag-verify">확인 필요</span>입니다.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item reveal" style="--reveal-delay: 240ms;">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>Q. 주차 가능 여부와 영업시간, 브레이크 타임은 어떻게 되나요?</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                주차 가능 여부 및 지원 기준은 <span class="tag-verify">확인 필요</span>,
+                영업시간·브레이크 타임·정기 휴무일은 <span class="tag-verify">확인 필요</span>입니다.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 문의 및 CTA 영역 -->
+    <section id="inquiry" class="cta-section">
+      <div class="container cta-grid">
+        <div class="cta-info reveal">
+          <span class="section-eyebrow">RESERVATION &amp; INQUIRY</span>
+          <h2 class="section-title">
+            소중한 사람들을 초대하는 자리,<br />
+            까사생갈비에서 정성껏 준비하겠습니다.
+          </h2>
+          <p class="section-desc">
+            중요한 날의 청첩장 모임과 뜻깊은 회식 자리, 희망 일정과 모임 성격을 남겨주시면
+            좌석 및 이용 안내를 도와드립니다.
+          </p>
+
+          <div class="contact-box">
+            <div class="contact-row">
+              <strong>상호명</strong>
+              <span>까사생갈비</span>
+            </div>
+            <div class="contact-row">
+              <strong>매장 주소</strong>
+              <span><span class="tag-demo">데모 표시</span>서울특별시 [상세 주소 확인 필요]</span>
+            </div>
+            <div class="contact-row">
+              <strong>문의 전화</strong>
+              <span><span class="tag-demo">데모 표시</span>02-0000-0000 (실제 연락처 확인 필요)</span>
+            </div>
+            <div class="contact-row">
+              <strong>영업시간</strong>
+              <span><span class="tag-verify">영업시간 · 브레이크 타임 · 휴무일 확인 필요</span></span>
+            </div>
+            <div class="contact-row">
+              <strong>예약 링크</strong>
+              <span><span class="tag-demo">데모 표시</span>네이버 플레이스 / 캐치테이블 [링크 확인 필요]</span>
+            </div>
+          </div>
+
+          <p class="demo-caption">
+            * 위 연락처·주소·예약 링크는 시안 확인용 데모 표기이며, 실제 매장 정보 확정 후 교체됩니다.
+          </p>
+        </div>
+
+        <!-- 예약 문의 폼 -->
+        <div class="inquiry-card reveal" style="--reveal-delay: 120ms;">
+          <h3>청첩장 모임 · 회식 예약 문의</h3>
+          <p>희망 일정과 모임 정보를 남겨주시면 확인 후 안내해 드립니다.</p>
+
+          <form id="inquiryForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="guestName">예약자 성함 *</label>
+                <input type="text" id="guestName" name="guestName" placeholder="예: 김민수" required />
+              </div>
+
+              <div class="form-group">
+                <label for="guestPhone">연락처 *</label>
+                <input type="tel" id="guestPhone" name="guestPhone" placeholder="예: 010-1234-5678" required />
+              </div>
+
+              <div class="form-group">
+                <label for="meetingType">모임 성격 *</label>
+                <select id="meetingType" name="meetingType" required>
+                  <option value="">선택해 주세요</option>
+                  <option value="청첩장 모임">청첩장 모임</option>
+                  <option value="직장·팀 회식">직장·팀 회식</option>
+                  <option value="지인·가족 모임">지인·가족 모임</option>
+                  <option value="기타 문의">기타 문의</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="visitDate">희망 방문일 *</label>
+                <input type="date" id="visitDate" name="visitDate" required />
+              </div>
+
+              <div class="form-group">
+                <label for="guestCount">예상 인원</label>
+                <input type="text" id="guestCount" name="guestCount" placeholder="예: 6명 (좌석 기준 확인 필요)" />
+              </div>
+
+              <div class="form-group">
+                <label for="wineInquiry">와인 이용 문의</label>
+                <select id="wineInquiry" name="wineInquiry">
+                  <option value="매장 와인 안내 희망">매장 와인 안내 희망</option>
+                  <option value="콜키지 가능 여부 문의">콜키지 가능 여부 문의</option>
+                  <option value="현장 결정">현장 결정</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="memo">추가 요청 및 문의 사항</label>
+                <textarea id="memo" name="memo" rows="3" placeholder="희망 시간대, 좌석 형태, 메뉴 문의 등을 자유롭게 적어주세요."></textarea>
+              </div>
+            </div>
+
+            <div class="form-submit-group">
+              <button type="submit" class="btn-primary cta-emphasis">청첩장 모임·회식 예약 문의하기</button>
+              <span class="form-demo-note">※ 현재 데모 화면으로, 실제 외부 발송 없이 입력 내역 미리보기 창이 표시됩니다.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #F8F5F0;">까사생갈비</strong> · 와인과 함께 즐기는 갈비 다이닝
+      </div>
+      <div>
+        사업자 정보 및 대표자: [확인 필요] · 연락처: [데모 표시 02-0000-0000]
+      </div>
+    </div>
+  </footer>
+
+  <!-- 데모 문의 접수 확인 모달 -->
+  <div class="modal-backdrop" id="demoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <span class="tag-demo" style="margin-bottom: 10px;">데모 접수 미리보기</span>
+      <h4 id="modalTitle">예약 문의 내용이 확인되었습니다</h4>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">
+        실제 운영 페이지에서는 매장 예약 채널 또는 담당자 알림으로 연결됩니다.
+      </p>
+      <div class="modal-summary" id="modalSummary"></div>
+      <button type="button" class="btn-primary" id="closeModalBtn" style="width: 100%;">확인</button>
+    </div>
+  </div>
+
+  <script>
+    // 접근성 및 환경 감지
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const isMobileViewport = () => window.innerWidth <= 768;
+
+    // 1. 모바일 내비게이션 토글
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // 2. IntersectionObserver 기반 Scroll Reveal
+    const revealElements = document.querySelectorAll('.reveal');
+
+    if (prefersReducedMotion.matches || !('IntersectionObserver' in window)) {
+      revealElements.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -40px 0px',
+        }
+      );
+
+      revealElements.forEach((el) => revealObserver.observe(el));
+    }
+
+    // 3. 선택형 Parallax (데스크톱 전용 + prefers-reduced-motion 비활성화)
+    const ENABLE_PARALLAX = true;
+    const parallaxTargets = document.querySelectorAll('[data-parallax="true"]');
+    let parallaxTicking = false;
+
+    function updateParallax() {
+      parallaxTicking = false;
+
+      if (!ENABLE_PARALLAX || prefersReducedMotion.matches || isMobileViewport()) {
+        parallaxTargets.forEach((el) => {
+          el.style.transform = '';
+        });
+        return;
+      }
+
+      parallaxTargets.forEach((el) => {
+        const container = el.parentElement;
+        if (!container) return;
+        const rect = container.getBoundingClientRect();
+        const viewportCenter = window.innerHeight / 2;
+        const elementCenter = rect.top + rect.height / 2;
+        const speed = parseFloat(el.dataset.parallaxSpeed) || 0.08;
+        const offset = Math.max(-24, Math.min(24, (viewportCenter - elementCenter) * speed));
+
+        el.style.transform = `scale(1.06) translateY(${offset.toFixed(1)}px)`;
+      });
+    }
+
+    function requestParallaxUpdate() {
+      if (!parallaxTicking) {
+        window.requestAnimationFrame(updateParallax);
+        parallaxTicking = true;
+      }
+    }
+
+    if (parallaxTargets.length > 0) {
+      window.addEventListener('scroll', requestParallaxUpdate, { passive: true });
+      window.addEventListener('resize', requestParallaxUpdate, { passive: true });
+      prefersReducedMotion.addEventListener('change', requestParallaxUpdate);
+      updateParallax();
+    }
+
+    // 4. FAQ 아코디언 토글
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach((item) => {
+      const btn = item.querySelector('.faq-question');
+      const answer = item.querySelector('.faq-answer');
+
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+
+        faqItems.forEach((other) => {
+          other.classList.remove('active');
+          other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-answer').style.maxHeight = null;
+        });
+
+        if (!isOpen) {
+          item.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+
+    // 5. 예약 문의 폼 데모 처리
+    const inquiryForm = document.getElementById('inquiryForm');
+    const demoModal = document.getElementById('demoModal');
+    const modalSummary = document.getElementById('modalSummary');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+
+    inquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const type = document.getElementById('meetingType').value;
+      const date = document.getElementById('visitDate').value;
+      const count = document.getElementById('guestCount').value.trim() || '미입력';
+      const wine = document.getElementById('wineInquiry').value;
+      const memo = document.getElementById('memo').value.trim() || '없음';
+
+      modalSummary.innerHTML = `
+        <strong>예약자:</strong> ${name} (${phone})<br />
+        <strong>모임 성격:</strong> ${type}<br />
+        <strong>희망 방문일:</strong> ${date}<br />
+        <strong>예상 인원:</strong> ${count}<br />
+        <strong>와인 문의:</strong> ${wine}<br />
+        <strong>요청 사항:</strong> ${memo}
+      `;
+
+      demoModal.classList.add('open');
+    });
+
+    closeModalBtn.addEventListener('click', () => {
+      demoModal.classList.remove('open');
+      inquiryForm.reset();
+    });
+
+    demoModal.addEventListener('click', (e) => {
+      if (e.target === demoModal) {
+        demoModal.classList.remove('open');
+      }
+    });
+  </script>
+</body>
+</html>
